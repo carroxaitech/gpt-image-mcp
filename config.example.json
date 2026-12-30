@@ -1,0 +1,11 @@
+{
+  "url": "https://api.openai.com/v1",
+  "key": "sk-your-key-here",
+  "models": {
+    "fast": "gpt-image-2.6-flare",
+    "quality": "gpt-image-2.6-sunburst"
+  },
+  "default_tier": "fast",
+  "output_dir": "~/gpt_image_output",
+  "timeout_seconds": 300
+}

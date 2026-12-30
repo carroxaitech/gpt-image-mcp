@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpt-image-mcp"
+version = "0.1.0"
+description = "Local stdio MCP server for OpenAI-compatible GPT Image generation, editing, and variations."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Carrox", email = "carroxaitech@gmail.com" },
+]
+keywords = ["mcp", "gpt-image", "openai", "image-generation", "image-editing", "stdio"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+  "mcp>=1.2,<2",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/carroxaitech/gpt-image-mcp"
+Repository = "https://github.com/carroxaitech/gpt-image-mcp"
+Issues = "https://github.com/carroxaitech/gpt-image-mcp/issues"
+
+[project.scripts]
+gpt-image-mcp = "gpt_image_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gpt_image_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
